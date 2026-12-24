@@ -15,7 +15,7 @@ const tabs = [...document.querySelectorAll('[role="tab"]')];
 const preview = document.querySelector('#preview');
 const description = document.querySelector('#preview-description');
 const display = document.querySelector('#workspace-shot');
-const screenshotPath = './assets/walkthrough-v2/';
+const screenshotPath = './assets/walkthrough-v3/';
 let active = 'dashboard';
 let request = 0;
 let preloadRun = 0;

@@ -8,7 +8,7 @@
 
 <p align="center"><a href="https://showcase-pms-cmndrpaul.vercel.app/">Visit the live showcase</a></p>
 
-![Cmndrpaul PMS dashboard in dark mode, showing sample project totals, deadlines, and recent GitHub activity](assets/walkthrough-v2/dashboard-dark.webp)
+![Cmndrpaul PMS dashboard in dark mode, showing sample project totals, deadlines, and recent GitHub activity](assets/walkthrough-v3/dashboard-dark.webp)
 
 ## What you can explore
 
