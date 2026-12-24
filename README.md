@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="mark.svg" width="64" height="64" alt="cmndrCRM logo">
+  <img src="mark.svg" width="64" height="64" alt="Cmndrpaul PMS logo">
 </p>
 
-<h1 align="center">cmndrCRM Showcase</h1>
+<h1 align="center">Cmndrpaul PMS Showcase</h1>
 
 <p align="center">A walkthrough of my personal workspace for website projects, tasks, local folders, and public GitHub activity.</p>
 
-<p align="center"><a href="https://cmndrpaul-crm-showcase.vercel.app/">Visit the live showcase</a></p>
+<p align="center"><a href="https://showcase-pms-cmndrpaul.vercel.app/">Visit the live showcase</a></p>
 
-![cmndrCRM dashboard in dark mode, showing sample project totals, deadlines, and recent GitHub activity](assets/walkthrough-v1/dashboard-dark.webp)
+![Cmndrpaul PMS dashboard in dark mode, showing sample project totals, deadlines, and recent GitHub activity](assets/walkthrough-v2/dashboard-dark.webp)
 
 ## What you can explore
 
@@ -20,12 +20,12 @@
 - **Pull Requests** shows public pull requests by repository and status.
 - **Commits** shows recent commit messages, authors, and hashes.
 
-The showcase uses sample data. Switch the page theme to see the CRM in the opposite theme.
+The showcase uses sample data. Switch the page theme to see the workspace in the opposite theme.
 
 When replacing walkthrough screenshots, publish them in a new versioned directory and update its path in `index.html`, `showcase.js`, this README, and the cache rule in `vercel.json`. Browsers may keep earlier URLs for a year.
 
 ## Built with
 
-The showcase uses HTML, CSS, and JavaScript. The CRM uses React, TypeScript, Vite, Tailwind CSS, and Supabase.
+The showcase uses HTML, CSS, and JavaScript. The app uses React, TypeScript, Vite, Tailwind CSS, and Supabase.
 
-The live CRM is owner-only.
+The live app is owner-only.

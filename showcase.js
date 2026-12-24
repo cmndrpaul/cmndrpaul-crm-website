@@ -10,19 +10,18 @@ const views = {
 
 const root = document.documentElement;
 const themeToggle = document.querySelector('.theme-toggle');
-const preferredTheme = matchMedia('(prefers-color-scheme: dark)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const preview = document.querySelector('#preview');
 const description = document.querySelector('#preview-description');
 const display = document.querySelector('#workspace-shot');
-const screenshotPath = './assets/walkthrough-v1/';
+const screenshotPath = './assets/walkthrough-v2/';
 let active = 'dashboard';
 let request = 0;
 let preloadRun = 0;
 let choice;
 
-try { choice = localStorage.getItem('cmndrcrm.showcase.theme'); } catch { /* The page still follows the system theme. */ }
+try { choice = localStorage.getItem('cmndrcrm.showcase.theme'); } catch { /* The page starts in light mode. */ }
 
 function applyTheme(theme) {
   root.dataset.theme = theme;
@@ -46,7 +45,7 @@ function applyTheme(theme) {
 async function renderPreview() {
   const [title, caption] = views[active];
   const source = screenshotPath + active + (root.dataset.theme === 'dark' ? '-light.webp' : '-dark.webp');
-  const alt = 'cmndrCRM ' + title + ' with sample data';
+  const alt = 'Cmndrpaul PMS ' + title + ' with sample data';
   description.textContent = caption;
   const current = ++request;
   if (display.getAttribute('src') === source) return;
@@ -95,9 +94,7 @@ themeToggle.addEventListener('click', () => {
   try { localStorage.setItem('cmndrcrm.showcase.theme', choice); } catch { /* The theme works for this visit. */ }
   applyTheme(choice);
 });
-const systemTheme = () => preferredTheme.matches ? 'dark' : 'light';
-preferredTheme.addEventListener('change', () => { if (!choice) applyTheme(systemTheme()); });
-applyTheme(choice === 'light' || choice === 'dark' ? choice : systemTheme());
+applyTheme(choice === 'dark' ? 'dark' : 'light');
 
 function scrollToSection(section, behavior = 'auto') {
   const target = document.getElementById(section);
@@ -124,7 +121,7 @@ if (!localFile) {
   const sectionFromPath = () => location.pathname.split('/').filter(Boolean).at(-1) ?? '';
   history.scrollRestoration = 'manual';
   window.addEventListener('popstate', () => scrollToSection(sectionFromPath(), 'instant'));
-  if (['walkthrough', 'about'].includes(sectionFromPath())) {
+  if (['features', 'walkthrough', 'about', 'faq'].includes(sectionFromPath())) {
     requestAnimationFrame(() => scrollToSection(sectionFromPath(), 'instant'));
   }
 }

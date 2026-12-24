@@ -2,12 +2,14 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/assets/walkthrough-v1/:path*",
+      "source": "/assets/walkthrough-v2/:path*",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }
   ],
   "rewrites": [
     { "source": "/walkthrough", "destination": "/index.html" },
-    { "source": "/about", "destination": "/index.html" }
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/features", "destination": "/index.html" },
+    { "source": "/faq", "destination": "/index.html" }
   ]
 }
