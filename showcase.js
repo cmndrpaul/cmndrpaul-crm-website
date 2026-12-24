@@ -96,6 +96,33 @@ themeToggle.addEventListener('click', () => {
 });
 applyTheme(choice === 'dark' ? 'dark' : 'light');
 
+// Content below the first screen fades up once as it scrolls into view.
+const pendingReveals = new Set();
+const revealObserver = new IntersectionObserver(entries => {
+  let order = 0;
+  for (const { isIntersecting, target } of entries) if (isIntersecting) reveal(target, order++);
+  for (const element of pendingReveals) if (element.getBoundingClientRect().bottom < 0) reveal(element);
+}, { rootMargin: '0px 0px -48px' });
+
+function reveal(element, order) {
+  pendingReveals.delete(element);
+  revealObserver.unobserve(element);
+  element.classList.remove('reveal-pending');
+  if (order === undefined || reducedMotion.matches) return;
+  element.animate([{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }],
+    { duration: 650, delay: Math.min(order, 4) * 80, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+}
+
+if (!reducedMotion.matches) {
+  const below = [...document.querySelectorAll('.section-heading, .feature-card, .tabs, .preview, .about > *, .faq > *, .footer-top')]
+    .filter(element => element.getBoundingClientRect().top >= innerHeight);
+  for (const element of below) {
+    element.classList.add('reveal-pending');
+    pendingReveals.add(element);
+    revealObserver.observe(element);
+  }
+}
+
 function scrollToSection(section, behavior = 'auto') {
   const target = document.getElementById(section);
   if (target) target.scrollIntoView({ behavior });
